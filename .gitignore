@@ -1,0 +1,9 @@
+dist/
+.qa/
+node_modules/
+.claude-flow/
+.vercel/
+.env
+.env.*
+*.pem
+*.key

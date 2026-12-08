@@ -1,0 +1,9 @@
+.claude-flow
+.qa
+.git
+node_modules
+dist
+.env
+.env.*
+*.pem
+*.key
