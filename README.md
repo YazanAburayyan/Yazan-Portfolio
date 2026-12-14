@@ -31,12 +31,12 @@ Structural checks validate the original CSS baseline, navigation destinations, s
 - Original section structure, typography, particle animation, card shapes, and responsive layout.
 - Light/dark glass surfaces with opaque fallbacks and unfiltered nested cards.
 - Full-name navbar branding, icon navigation, theme label, active-section indication, and working Download CV link.
-- Barakat Alhoot Cars and Curafile first; GitHub Portfolio retained. Both ZANX cards were removed at the owner's request.
+- Barakat Alhoot Cars, Curafile, and Teeth reflect the latest CV; GitHub Portfolio is retained. Both ZANX cards remain removed.
 - Compact Education, Professional Training, Languages, and Work Availability column. Training links use native accessible certificate dialogs; original certificate slider is preserved.
 - Transparent footer, social links, dynamic copyright year, and smooth Back to Top.
 - Official local Lucide and Simple Icons assets, licenses, and provenance in `assets/icons/`.
 
-`assets/Yazan_Aburayyan_Software_Developer_CV.pdf` is the owner-provided PDF. No fabricated screenshots or unsupported project stack claims are included. The original site is English-only; directional layout checks do not imply a translated Arabic version.
+`assets/Yazan_Aburayyan_CV.pdf` is the latest owner-provided, two-page PDF and downloads as `Yazan_Aburayyan_CV.pdf`. The superseded PDF was removed. The professional headline is Software Developer | IT Engineer | Digital Solutions. No fabricated screenshots or unsupported project stack claims are included. The original site is English-only; directional layout checks do not imply a translated Arabic version.
 
 ## Deployment
 

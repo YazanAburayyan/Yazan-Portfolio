@@ -109,18 +109,25 @@ try {
  }
  assert.equal((await(await fetch('http://127.0.0.1:9223/json/list')).json()).length,tabCount);
  // Real browser download: header, checksum, and downloaded bytes.
- const filename='Yazan_Aburayyan_Software_Developer_CV.pdf';
+ const filename='Yazan_Aburayyan_CV.pdf';
  const pdfURL=await evaluate("document.querySelector('.nav-cv').href");
  const pdf=await fetch(pdfURL);assert.equal(pdf.status,200);assert(pdf.headers.get('content-type').includes('application/pdf'));
  const approved=await readFile('assets/'+filename);const served=Buffer.from(await pdf.arrayBuffer());assert(served.equals(approved));
- const downloaded=resolve(downloadPath,filename);try{await unlink(downloaded);}catch{}
- await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath});
- await evaluate("document.querySelector('.nav-cv').click()");
  let actual;
- for(let attempt=0;attempt<100;attempt++){try{actual=await readFile(downloaded);break;}catch{await pause(100);}}
- assert(actual&&actual.equals(approved),'Browser-downloaded PDF matches approved file');
+ for(const width of [375,1440]) {
+  await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<600});
+  const downloaded=resolve(downloadPath,filename);try{await unlink(downloaded);}catch{}
+  await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath});
+  const downloadName=await evaluate("document.querySelector('.nav-cv').getAttribute('download')");
+  assert.equal(downloadName,filename,'Correct public CV filename');
+  await evaluate("document.querySelector('.nav-cv').click()");
+  actual=undefined;
+  for(let attempt=0;attempt<100;attempt++){try{actual=await readFile(downloaded);break;}catch{await pause(100);}}
+  assert(actual&&actual.equals(approved),'Browser-downloaded PDF matches supplied CV at width '+width);
+ }
  // Certificate slider, footer, and first-party resources.
  await evaluate("document.querySelector('.cert-next').click()");assert.equal(await evaluate('currentCertificateIndex'),1);
+ assert.deepEqual(await evaluate("[...document.querySelectorAll('.project > h3')].map(h=>h.textContent)"),['Barakat Alhoot Cars','Curafile','Teeth — Dental Appointment Application','GitHub Portfolio']);
  const publicLinks=await evaluate("[...document.querySelectorAll('.project a,.footer-links a')].map(a=>a.href)");
  for(const url of ['https://barakat-alhoot-cars.vercel.app/ar','https://curafile.com/','https://github.com/YazanAburayyan','https://www.linkedin.com/in/yazan-aburayyan','mailto:aburayyan_y@yahoo.com'])assert(publicLinks.includes(url));
  const assets=await evaluate("[...document.querySelectorAll('a[href],img[src]')].map(a=>a.href||a.src).filter(url=>url.startsWith(location.origin)&&!url.includes('#'))");
@@ -128,7 +135,7 @@ try {
  await evaluate("scrollTo({top:document.body.scrollHeight,behavior:'instant'});document.querySelector('[data-back-to-top]').click()");
  await waitFor('scrollY<1','Back to Top');
  assert.equal(exceptions.length,0,JSON.stringify(exceptions));assert.equal(consoleErrors.length,0,JSON.stringify(consoleErrors));assert.equal(failedResponses.length,0,JSON.stringify(failedResponses));
- const report={baseURL,status:'PASS',reports,checks:['both themes','six responsive widths','glass and unfiltered nested cards','active navigation: click and scroll','five certificate links: desktop/mobile','all modal close methods and focus restoration','no new certificate tabs','real CV download and checksum','certificate slider','footer links/year/Back to Top','first-party assets','no browser exceptions or console errors'],pdfSHA256:createHash('sha256').update(actual).digest('hex')};
+ const report={baseURL,status:'PASS',reports,checks:['both themes','six responsive widths','glass and unfiltered nested cards','active navigation: click and scroll','five certificate links: desktop/mobile','all modal close methods and focus restoration','no new certificate tabs','desktop/mobile CV downloads, correct filename and checksum','certificate slider','footer links/year/Back to Top','first-party assets','no browser exceptions or console errors'],pdfSHA256:createHash('sha256').update(actual).digest('hex')};
  await writeFile(`.qa/release-${reportName}.json`,JSON.stringify(report,null,2));console.log(JSON.stringify({baseURL,status:'PASS',checks:report.checks}));
 } finally {
  for(const timer of timers)clearTimeout(timer);

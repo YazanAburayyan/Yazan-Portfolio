@@ -4,7 +4,7 @@ import { join } from 'node:path';
 await mkdir('dist', { recursive: true });
 await copyFile('index.html', 'dist/index.html');
 await mkdir('dist/assets', { recursive: true });
-await copyFile('assets/Yazan_Aburayyan_Software_Developer_CV.pdf', 'dist/assets/Yazan_Aburayyan_Software_Developer_CV.pdf');
+await copyFile('assets/Yazan_Aburayyan_CV.pdf', 'dist/assets/Yazan_Aburayyan_CV.pdf');
 for (const directory of ['assets/icons', 'Certifications & Training']) {
   await mkdir(join('dist', directory), { recursive: true });
   for (const file of await readdir(directory)) {
